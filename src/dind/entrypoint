@@ -1,0 +1,10 @@
+#!/bin/sh
+
+set -e
+
+rm -f /var/run/docker.pid /run/docker.pid /run/docker/containerd/containerd.pid
+
+dind dockerd &
+while(! docker info > /dev/null 2>&1); do echo "Waiting for the Docker Daemon..." && sleep 1; done
+echo "Docker Daemon is up"
+exec bash

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+APP_NAME_DEB=$(echo "${APP_NAME}" | tr '_' '-')
+PACKAGE_DIR="${HOME}/tmsk/${APP_NAME_DEB}_${APP_VERSION}-1_amd64"
+mkdir -p "${PACKAGE_DIR}/usr/local/bin" && mkdir -p "${PACKAGE_DIR}/usr/local/lib" && mkdir -p "${PACKAGE_DIR}/DEBIAN"
+cp -r "${APP_DIR}" "${PACKAGE_DIR}/usr/local/lib"
+cp "${APP_DIR}/tmsk" "${PACKAGE_DIR}/usr/local/bin"
+
+cat <<EOF >"${PACKAGE_DIR}/DEBIAN/control"
+Package: $APP_NAME_DEB
+Version: $APP_VERSION
+Architecture: amd64
+Maintainer: R.G.T. Code Werk
+Description: $APP_NAME
+EOF
+
+dpkg-deb --build --root-owner-group "${PACKAGE_DIR}"

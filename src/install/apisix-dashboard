@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+sudo apt install alien -y
+
+wget https://github.com/apache/apisix-dashboard/releases/download/v3.0.1/apisix-dashboard-3.0.1-0.el7.x86_64.rpm
+sudo alien --to-deb apisix-dashboard-3.0.1-0.el7.x86_64.rpm
+sudo dpkg -i apisix-dashboard-local_3.0.1-1_amd64.deb

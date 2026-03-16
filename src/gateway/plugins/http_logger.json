@@ -1,0 +1,26 @@
+{
+  "plugins": {
+    "http-logger": {
+      "disable": "TMSK_GW_LOGS_DISABLE",
+      "uri": "TMSK_GW_LOGS_SERVER",
+      "include_req_body": "TMSK_GW_LOGS_REQ_BODY",
+      "include_resp_body": "TMSK_GW_LOGS_RESP_BODY"
+    }
+  },
+  "upstream": {
+    "timeout": {
+      "connect": 6,
+      "send": 6,
+      "read": 6
+    },
+    "type": "roundrobin",
+    "nodes": [
+      {
+        "host": "TMSK_CLIENT_ADDR",
+        "port": "APP_PORT",
+        "weight": 1
+      }
+    ]
+  },
+  "uri": "/APP_ALIAS/*"
+}

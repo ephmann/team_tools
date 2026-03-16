@@ -1,0 +1,22 @@
+[Unit]
+Description=MinIO
+Documentation=https://min.io/docs/minio/linux/index.html
+Wants=network-online.target
+After=network-online.target
+AssertFileIsExecutable=/usr/local/bin/minio
+
+[Service]
+WorkingDirectory=/usr/local
+User=root
+Group=root
+ProtectProc=invisible
+EnvironmentFile=-/etc/default/minio.yaml
+ExecStart=/usr/local/bin/minio server /etc/tmsk/minio/data --console-address :9001
+Restart=always
+LimitNOFILE=65536
+TasksMax=infinity
+TimeoutStopSec=infinity
+
+[Install]
+WantedBy=multi-user.target
+

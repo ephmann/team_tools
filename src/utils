@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+
+function setRepo () {
+  LST="/etc/apt/sources.list.d/$1.list"
+  if [[ ! -f  "${LST}" ]]
+    then
+      curl -fsSL "$4" | sudo gpg --dearmor -o "$3"
+      sudo chmod a+r "$3"
+      echo  "$2"  |  sudo tee "${LST}" > /dev/null
+  fi
+}
+
+function setVars() {
+    TARGET="$1"
+    VARS="$2"
+    for i in ${VARS};
+  do
+    export VAR="$i"
+    perl -p -i -e 's/$ENV{"VAR"}/$ENV{$ENV{"VAR"}}/g' "${TARGET}";
+done
+}
+
+function fetchSecrets() {
+  APP=$1
+  colorizeTTY 'Info' "FETCHING $(echo "${APP}" | awk '{print toupper($2)}' | tr '_' ' ') SECRETS [${VAULT_URL}]"
+  for k in  $(curl -g -X GET -H "X-Vault-Token: ${VAULT_TOKEN}" "${BASE_SECRETS_URL}/${APP}" \
+     | jq -r '.data' | sed 's|,|\n|g' | cut -d ':' -f1- | sed 's|["{} ]||g' | sed -e 's|[«»]||g'); \
+      do export "$(echo "${k}" | awk -F':' '{print $1"="$2}')"; done
+}
+
+function fetchVersion() {
+  VERSIONS=$3
+  if [[ $2 == 'DOCKER_TAG' ]]
+    then
+      VERSION=$(echo "${VERSIONS}" | jq --arg VAR "$1" -cC '.[]|select(.name == $VAR).docker_tag')
+    else
+      VERSION=$(echo "${VERSIONS}" | jq --arg VAR "$1" -cC '.[]|select(.name == $VAR).python_version')
+  fi
+  export "$2=$(echo "${VERSION}" | sed 's/[^a-z  A-Z0-9\.]//g' | grep -Po '\d+\.\d+\.\d+(\.\w+)?(?=0)')"
+}
+
+HASHICORP_DEB="deb [signed-by=/etc/apt/keyrings/consul.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main"
+HASHICORP_KEY="https://apt.releases.hashicorp.com/gpg"
+HASHICORP_GPG="/etc/apt/keyrings/consul.gpg"
+
+CADDY_DEB=$(curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt')
+CADDY_KEY="https://dl.cloudsmith.io/public/caddy/stable/gpg.key"
+CADDY_GPG="/etc/apt/keyrings/caddy.gpg"
+
+DOCKER_DEB="deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/debian $(. /etc/os-release && echo "$VERSION_CODENAME") stable"
+DOCKER_KEY="https://download.docker.com/linux/debian/gpg"
+DOCKER_GPG="/etc/apt/keyrings/docker.gpg"
+
+export HASHICORP_DEB="${HASHICORP_DEB}"
+export HASHICORP_KEY="${HASHICORP_KEY}"
+export HASHICORP_GPG="${HASHICORP_GPG}"
+
+export CADDY_DEB="${HASHICORP_DEB}"
+export CADDY_KEY="${HASHICORP_KEY}"
+export CADDY_GPG="${HASHICORP_GPG}"
+
+export DOCKER_DEB="${DOCKER_DEB}"
+export DOCKER_KEY="${DOCKER_KEY}"
+export DOCKER_GPG="${DOCKER_GPG}"

@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+
+docker logout
+echo "https://${REGISTRY_USER}:${REGISTRY_PASSWORD}@${REGISTRY_URL}/repository/python-${APP_ENV}/simple"
+
+cat <<EOF >"${APP_DIR}/Dockerfile"
+FROM debian:bookworm
+
+ENV APP_NAME=$APP_NAME
+ENV APP_ENV=$APP_ENV
+ENV APP_DIR=$APP_DIR
+ENV APP_VERSION=$APP_VERSION
+ENV CORE_VERSION=$CORE_VERSION
+ENV ADMIN_VERSION=$ADMIN_VERSION
+ENV APP_TZ=$APP_TZ
+
+ENV GITLAB_CORE=$GITLAB_CORE
+ENV GITLAB_TOKEN_NAME=$GITLAB_TOKEN_NAME
+ENV GITLAB_TOKEN=$GITLAB_TOKEN
+ENV VAULT_TOKEN=$VAULT_TOKEN
+ENV VAULT_URL=$VAULT_URL
+ENV REGISTRY_URL=$REGISTRY_URL
+ENV REGISTRY_USER=$REGISTRY_USER
+ENV REGISTRY_PASSWORD=$REGISTRY_PASSWORD
+
+RUN apt update && apt install --no-install-recommends python3-venv python3-pip python3-dev gcc make -y
+
+WORKDIR $APP_DIR
+
+COPY . .
+
+RUN cp -r $APP_DIR/sessions/ /usr/local/lib/
+RUN mkdir -p /root/tmsk_main/ && cp -f $APP_DIR/app.cfg  /root/tmsk_main/app.cfg
+RUN python3 -m venv venv && \
+  venv/bin/python3 -m pip install --no-cache-dir wheel setuptools two1 bipwallet tmsk_main==0.0.1  tmsk_wrapper==0.0.1 tmsk_legacy==0.0.1 tmsk_payment==0.0.1 ${APP_NAME}==${APP_VERSION} \
+  -i https://${REGISTRY_USER}:${REGISTRY_PASSWORD}@${REGISTRY_URL}/repository/python-${APP_ENV}/simple
+  
+
+CMD ${APP_DIR}/venv/bin/${APP_NAME}_run
+EOF
+
+docker login "${DOCKER_REGISTRY_URL}" --password-stdin -u "${REGISTRY_USER}" -p "${REGISTRY_PASSWORD}"
+docker build -t "${DOCKER_REGISTRY_URL}/${APP_NAME}-${APP_ENV}:${APP_VERSION}" "${APP_DIR}" --no-cache
+docker push "${DOCKER_REGISTRY_URL}/${APP_NAME}-${APP_ENV}:${APP_VERSION}"

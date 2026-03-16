@@ -1,0 +1,27 @@
+https://TMSK_PUBLIC_DOMAIN {
+ tls CADDY_CERTS_PATH/chain.pem CADDY_CERTS_PATH/key.pem
+ reverse_proxy http://127.0.0.1:9000
+}
+
+https://TMSK_SUB_DOMAIN_GW.TMSK_PUBLIC_DOMAIN {
+ tls CADDY_CERTS_PATH/chain.pem CADDY_CERTS_PATH/key.pem
+ reverse_proxy http://127.0.0.1:9080
+}
+
+https://TMSK_SUB_DOMAIN_CONSUL.TMSK_PUBLIC_DOMAIN {
+   tls CADDY_CERTS_PATH/chain.pem CADDY_CERTS_PATH/key.pem
+   basicauth {
+    TMSK_USER HASHED_PASSWD_USER
+    TMSK_ADMIN HASHED_PASSWD_ADMIN
+   }
+   reverse_proxy http://TMSK_CONSUL_SERVER_ADDR:TMSK_CONSUL_SERVER_PORT {
+     header_up x-forwarded-for TMSK_GW_ADDR
+   }
+}
+
+https://TMSK_SUB_DOMAIN_NOMAD.TMSK_PUBLIC_DOMAIN {
+   tls CADDY_CERTS_PATH/chain.pem CADDY_CERTS_PATH/key.pem
+   reverse_proxy http://TMSK_NOMAD_SERVER_ADDR:TMSK_NOMAD_SERVER_PORT {
+     header_up x-forwarded-for TMSK_GW_ADDR
+   }
+}

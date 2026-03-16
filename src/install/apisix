@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+wget "https://github.com/etcd-io/etcd/releases/download/v${ETCD_VERSION}/etcd-v${ETCD_VERSION}-linux-amd64.tar.gz"
+
+tar -xvf "etcd-v${ETCD_VERSION}-linux-amd64.tar.gz" &&  cd "etcd-v${ETCD_VERSION}-linux-amd64" && sudo cp -a etcd etcdctl /usr/bin/
+
+wget -O - http://repos.apiseven.com/pubkey.gpg | sudo apt-key add -
+echo "deb http://repos.apiseven.com/packages/debian bullseye main" | sudo tee /etc/apt/sources.list.d/apisix.list
+
+sudo apt update
+sudo apt install -y apisix

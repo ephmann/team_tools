@@ -1,0 +1,456 @@
+*filter
+:ufw-user-input - [0:0]
+:ufw-user-output - [0:0]
+:ufw-user-forward - [0:0]
+:ufw-before-logging-input - [0:0]
+:ufw-before-logging-output - [0:0]
+:ufw-before-logging-forward - [0:0]
+:ufw-user-logging-input - [0:0]
+:ufw-user-logging-output - [0:0]
+:ufw-user-logging-forward - [0:0]
+:ufw-after-logging-input - [0:0]
+:ufw-after-logging-output - [0:0]
+:ufw-after-logging-forward - [0:0]
+:ufw-logging-deny - [0:0]
+:ufw-logging-allow - [0:0]
+:ufw-user-limit - [0:0]
+:ufw-user-limit-accept - [0:0]
+### RULES ###
+
+### tuple ### allow tcp 22 0.0.0.0/0 any 0.0.0.0/0 in
+-A ufw-user-input -p tcp --dport 22 -j ACCEPT
+
+### tuple ### deny any any 0.0.0.0/0 any 0.0.0.0 in
+-A ufw-user-input -s 0.0.0.0 -j DROP
+
+### tuple ### allow any 80 0.0.0.0/0 any 149.154.164.0 in
+-A ufw-user-input -p tcp --dport 80 -s 149.154.164.0 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 149.154.164.0 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 149.154.164.0 in
+-A ufw-user-input -p tcp --dport 443 -s 149.154.164.0 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 149.154.164.0 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 45.135.165.115 in
+-A ufw-user-input -p tcp --dport 80 -s 45.135.165.115 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 45.135.165.115 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 45.135.165.115 in
+-A ufw-user-input -p tcp --dport 443 -s 45.135.165.115 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 45.135.165.115 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 128.0.132.195 in
+-A ufw-user-input -p tcp --dport 443 -s 128.0.132.195 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 128.0.132.195 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 128.0.132.195 in
+-A ufw-user-input -p tcp --dport 80 -s 128.0.132.195 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 128.0.132.195 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 149.154.160.0 in
+-A ufw-user-input -p tcp --dport 80 -s 149.154.160.0 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 149.154.160.0 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 149.154.160.0 in
+-A ufw-user-input -p tcp --dport 443 -s 149.154.160.0 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 149.154.160.0 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 91.108.8.0 in
+-A ufw-user-input -p tcp --dport 80 -s 91.108.8.0 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 91.108.8.0 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 91.108.8.0 in
+-A ufw-user-input -p tcp --dport 443 -s 91.108.8.0 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 91.108.8.0 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 91.108.56.0 in
+-A ufw-user-input -p tcp --dport 80 -s 91.108.56.0 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 91.108.56.0 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 91.108.56.0 in
+-A ufw-user-input -p tcp --dport 443 -s 91.108.56.0 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 91.108.56.0 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 91.108.4.0 in
+-A ufw-user-input -p tcp --dport 443 -s 91.108.4.0 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 91.108.4.0 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 91.108.4.0 in
+-A ufw-user-input -p tcp --dport 80 -s 91.108.4.0 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 91.108.4.0 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 91.108.4.0/22 in
+-A ufw-user-input -p tcp --dport 80 -s 91.108.4.0/22 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 91.108.4.0/22 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 91.108.4.0/22 in
+-A ufw-user-input -p tcp --dport 443 -s 91.108.4.0/22 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 91.108.4.0/22 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 91.108.8.0/22 in
+-A ufw-user-input -p tcp --dport 443 -s 91.108.8.0/22 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 91.108.8.0/22 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 91.108.8.0/22 in
+-A ufw-user-input -p tcp --dport 80 -s 91.108.8.0/22 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 91.108.8.0/22 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 91.108.56.0/22 in
+-A ufw-user-input -p tcp --dport 80 -s 91.108.56.0/22 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 91.108.56.0/22 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 91.108.56.0/22 in
+-A ufw-user-input -p tcp --dport 443 -s 91.108.56.0/22 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 91.108.56.0/22 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 149.154.160.0/20 in
+-A ufw-user-input -p tcp --dport 443 -s 149.154.160.0/20 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 149.154.160.0/20 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 149.154.160.0/20 in
+-A ufw-user-input -p tcp --dport 80 -s 149.154.160.0/20 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 149.154.160.0/20 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 149.154.164.0/22 in
+-A ufw-user-input -p tcp --dport 80 -s 149.154.164.0/22 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 149.154.164.0/22 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 149.154.164.0/22 in
+-A ufw-user-input -p tcp --dport 443 -s 149.154.164.0/22 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 149.154.164.0/22 -j ACCEPT
+
+### tuple ### allow any 9080 0.0.0.0/0 any 149.154.164.0/22 in
+-A ufw-user-input -p tcp --dport 9080 -s 149.154.164.0/22 -j ACCEPT
+-A ufw-user-input -p udp --dport 9080 -s 149.154.164.0/22 -j ACCEPT
+
+### tuple ### allow any 9081 0.0.0.0/0 any 149.154.164.0/22 in
+-A ufw-user-input -p tcp --dport 9081 -s 149.154.164.0/22 -j ACCEPT
+-A ufw-user-input -p udp --dport 9081 -s 149.154.164.0/22 -j ACCEPT
+
+### tuple ### allow any 9000 0.0.0.0/0 any 149.154.164.0/22 in
+-A ufw-user-input -p tcp --dport 9000 -s 149.154.164.0/22 -j ACCEPT
+-A ufw-user-input -p udp --dport 9000 -s 149.154.164.0/22 -j ACCEPT
+
+### tuple ### allow any 9080 0.0.0.0/0 any 45.135.165.115 in
+-A ufw-user-input -p tcp --dport 9080 -s 45.135.165.115 -j ACCEPT
+-A ufw-user-input -p udp --dport 9080 -s 45.135.165.115 -j ACCEPT
+
+### tuple ### allow any 9000 0.0.0.0/0 any 45.135.165.115 in
+-A ufw-user-input -p tcp --dport 9000 -s 45.135.165.115 -j ACCEPT
+-A ufw-user-input -p udp --dport 9000 -s 45.135.165.115 -j ACCEPT
+
+### tuple ### allow any 9081 0.0.0.0/0 any 45.135.165.115 in
+-A ufw-user-input -p tcp --dport 9081 -s 45.135.165.115 -j ACCEPT
+-A ufw-user-input -p udp --dport 9081 -s 45.135.165.115 -j ACCEPT
+
+### tuple ### allow any 9443 0.0.0.0/0 any 45.135.165.115 in
+-A ufw-user-input -p tcp --dport 9443 -s 45.135.165.115 -j ACCEPT
+-A ufw-user-input -p udp --dport 9443 -s 45.135.165.115 -j ACCEPT
+
+### tuple ### allow any 9180 0.0.0.0/0 any 45.135.165.115 in
+-A ufw-user-input -p tcp --dport 9180 -s 45.135.165.115 -j ACCEPT
+-A ufw-user-input -p udp --dport 9180 -s 45.135.165.115 -j ACCEPT
+
+### tuple ### allow any 9091 0.0.0.0/0 any 45.135.165.115 in
+-A ufw-user-input -p tcp --dport 9091 -s 45.135.165.115 -j ACCEPT
+-A ufw-user-input -p udp --dport 9091 -s 45.135.165.115 -j ACCEPT
+
+### tuple ### allow tcp 9080 0.0.0.0/0 any 149.154.164.0/22 in
+-A ufw-user-input -p tcp --dport 9080 -s 149.154.164.0/22 -j ACCEPT
+
+### tuple ### allow tcp 9081 0.0.0.0/0 any 149.154.164.0/22 in
+-A ufw-user-input -p tcp --dport 9081 -s 149.154.164.0/22 -j ACCEPT
+
+### tuple ### allow tcp 9000 0.0.0.0/0 any 149.154.164.0/22 in
+-A ufw-user-input -p tcp --dport 9000 -s 149.154.164.0/22 -j ACCEPT
+
+### tuple ### allow tcp 9180 0.0.0.0/0 any 149.154.164.0/22 in
+-A ufw-user-input -p tcp --dport 9180 -s 149.154.164.0/22 -j ACCEPT
+
+### tuple ### allow tcp 9433 0.0.0.0/0 any 149.154.164.0/22 in
+-A ufw-user-input -p tcp --dport 9433 -s 149.154.164.0/22 -j ACCEPT
+
+### tuple ### allow tcp 9091 0.0.0.0/0 any 149.154.164.0/22 in
+-A ufw-user-input -p tcp --dport 9091 -s 149.154.164.0/22 -j ACCEPT
+
+### tuple ### allow tcp 7000:7200 0.0.0.0/0 any 149.154.164.0/22 in
+-A ufw-user-input -p tcp -m multiport --dports 7000:7200 -s 149.154.164.0/22 -j ACCEPT
+
+### tuple ### allow tcp 7000:7200 0.0.0.0/0 any 149.154.160.0/20 in
+-A ufw-user-input -p tcp -m multiport --dports 7000:7200 -s 149.154.160.0/20 -j ACCEPT
+
+### tuple ### allow tcp 7000:7200 0.0.0.0/0 any 91.108.8.0/22 in
+-A ufw-user-input -p tcp -m multiport --dports 7000:7200 -s 91.108.8.0/22 -j ACCEPT
+
+### tuple ### allow tcp 7000:7200 0.0.0.0/0 any 78.141.216.126 in
+-A ufw-user-input -p tcp -m multiport --dports 7000:7200 -s 78.141.216.126 -j ACCEPT
+
+### tuple ### allow tcp 7000:7200 0.0.0.0/0 any 95.179.146.75 in
+-A ufw-user-input -p tcp -m multiport --dports 7000:7200 -s 95.179.146.75 -j ACCEPT
+
+### tuple ### allow tcp 7000:7200 0.0.0.0/0 any 45.77.137.172 in
+-A ufw-user-input -p tcp -m multiport --dports 7000:7200 -s 45.77.137.172 -j ACCEPT
+
+### tuple ### allow tcp 9080 0.0.0.0/0 any 78.141.216.126 in
+-A ufw-user-input -p tcp --dport 9080 -s 78.141.216.126 -j ACCEPT
+
+### tuple ### allow tcp 9080 0.0.0.0/0 any 45.77.137.172 in
+-A ufw-user-input -p tcp --dport 9080 -s 45.77.137.172 -j ACCEPT
+
+### tuple ### allow tcp 9080 0.0.0.0/0 any 95.179.146.75 in
+-A ufw-user-input -p tcp --dport 9080 -s 95.179.146.75 -j ACCEPT
+
+### tuple ### allow udp 7000:7200 0.0.0.0/0 any 45.77.137.172 in
+-A ufw-user-input -p udp -m multiport --dports 7000:7200 -s 45.77.137.172 -j ACCEPT
+
+### tuple ### allow udp 7000:7200 0.0.0.0/0 any 78.141.216.126 in
+-A ufw-user-input -p udp -m multiport --dports 7000:7200 -s 78.141.216.126 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 78.141.216.126 in
+-A ufw-user-input -p tcp --dport 80 -s 78.141.216.126 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 78.141.216.126 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 78.141.216.126 in
+-A ufw-user-input -p tcp --dport 443 -s 78.141.216.126 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 78.141.216.126 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 95.179.146.75 in
+-A ufw-user-input -p tcp --dport 80 -s 95.179.146.75 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 95.179.146.75 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 95.179.146.75 in
+-A ufw-user-input -p tcp --dport 443 -s 95.179.146.75 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 95.179.146.75 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 45.77.137.172 in
+-A ufw-user-input -p tcp --dport 80 -s 45.77.137.172 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 45.77.137.172 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 45.77.137.172 in
+-A ufw-user-input -p tcp --dport 443 -s 45.77.137.172 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 45.77.137.172 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 199.247.31.90 in
+-A ufw-user-input -p tcp --dport 443 -s 199.247.31.90 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 199.247.31.90 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 199.247.31.90 in
+-A ufw-user-input -p tcp --dport 80 -s 199.247.31.90 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 199.247.31.90 -j ACCEPT
+
+### tuple ### allow any 9010 0.0.0.0/0 any 199.247.31.90 in
+-A ufw-user-input -p tcp --dport 9010 -s 199.247.31.90 -j ACCEPT
+-A ufw-user-input -p udp --dport 9010 -s 199.247.31.90 -j ACCEPT
+
+### tuple ### allow any 9010 0.0.0.0/0 any 31.172.73.229 in
+-A ufw-user-input -p tcp --dport 9010 -s 31.172.73.229 -j ACCEPT
+-A ufw-user-input -p udp --dport 9010 -s 31.172.73.229 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 31.172.73.229 in
+-A ufw-user-input -p tcp --dport 80 -s 31.172.73.229 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 31.172.73.229 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 31.172.73.229 in
+-A ufw-user-input -p tcp --dport 443 -s 31.172.73.229 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 31.172.73.229 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 79.132.137.19 in
+-A ufw-user-input -p tcp --dport 443 -s 79.132.137.19 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 79.132.137.19 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 79.132.137.19 in
+-A ufw-user-input -p tcp --dport 80 -s 79.132.137.19 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 79.132.137.19 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 79.132.137.197 in
+-A ufw-user-input -p tcp --dport 443 -s 79.132.137.197 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 79.132.137.197 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 79.132.137.197 in
+-A ufw-user-input -p tcp --dport 80 -s 79.132.137.197 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 79.132.137.197 -j ACCEPT
+
+### tuple ### allow any 9443 0.0.0.0/0 any 199.247.31.90 in
+-A ufw-user-input -p tcp --dport 9443 -s 199.247.31.90 -j ACCEPT
+-A ufw-user-input -p udp --dport 9443 -s 199.247.31.90 -j ACCEPT
+
+### tuple ### allow any 9000 0.0.0.0/0 any 199.247.31.90 in
+-A ufw-user-input -p tcp --dport 9000 -s 199.247.31.90 -j ACCEPT
+-A ufw-user-input -p udp --dport 9000 -s 199.247.31.90 -j ACCEPT
+
+### tuple ### allow any 9080 0.0.0.0/0 any 199.247.31.90 in
+-A ufw-user-input -p tcp --dport 9080 -s 199.247.31.90 -j ACCEPT
+-A ufw-user-input -p udp --dport 9080 -s 199.247.31.90 -j ACCEPT
+
+### tuple ### allow any 9081 0.0.0.0/0 any 199.247.31.90 in
+-A ufw-user-input -p tcp --dport 9081 -s 199.247.31.90 -j ACCEPT
+-A ufw-user-input -p udp --dport 9081 -s 199.247.31.90 -j ACCEPT
+
+### tuple ### allow any 9180 0.0.0.0/0 any 199.247.31.90 in
+-A ufw-user-input -p tcp --dport 9180 -s 199.247.31.90 -j ACCEPT
+-A ufw-user-input -p udp --dport 9180 -s 199.247.31.90 -j ACCEPT
+
+### tuple ### allow any 9180 0.0.0.0/0 any 31.172.73.229 in
+-A ufw-user-input -p tcp --dport 9180 -s 31.172.73.229 -j ACCEPT
+-A ufw-user-input -p udp --dport 9180 -s 31.172.73.229 -j ACCEPT
+
+### tuple ### allow any 9080 0.0.0.0/0 any 31.172.73.229 in
+-A ufw-user-input -p tcp --dport 9080 -s 31.172.73.229 -j ACCEPT
+-A ufw-user-input -p udp --dport 9080 -s 31.172.73.229 -j ACCEPT
+
+### tuple ### allow any 9443 0.0.0.0/0 any 31.172.73.229 in
+-A ufw-user-input -p tcp --dport 9443 -s 31.172.73.229 -j ACCEPT
+-A ufw-user-input -p udp --dport 9443 -s 31.172.73.229 -j ACCEPT
+
+### tuple ### allow any 9000 0.0.0.0/0 any 31.172.73.229 in
+-A ufw-user-input -p tcp --dport 9000 -s 31.172.73.229 -j ACCEPT
+-A ufw-user-input -p udp --dport 9000 -s 31.172.73.229 -j ACCEPT
+
+### tuple ### allow any 9081 0.0.0.0/0 any 31.172.73.229 in
+-A ufw-user-input -p tcp --dport 9081 -s 31.172.73.229 -j ACCEPT
+-A ufw-user-input -p udp --dport 9081 -s 31.172.73.229 -j ACCEPT
+
+### tuple ### allow any 9180 0.0.0.0/0 any 45.32.236.103 in
+-A ufw-user-input -p tcp --dport 9180 -s 45.32.236.103 -j ACCEPT
+-A ufw-user-input -p udp --dport 9180 -s 45.32.236.103 -j ACCEPT
+
+### tuple ### allow any 9080 0.0.0.0/0 any 45.32.236.103 in
+-A ufw-user-input -p tcp --dport 9080 -s 45.32.236.103 -j ACCEPT
+-A ufw-user-input -p udp --dport 9080 -s 45.32.236.103 -j ACCEPT
+
+### tuple ### allow any 9443 0.0.0.0/0 any 45.32.236.103 in
+-A ufw-user-input -p tcp --dport 9443 -s 45.32.236.103 -j ACCEPT
+-A ufw-user-input -p udp --dport 9443 -s 45.32.236.103 -j ACCEPT
+
+### tuple ### allow any 9000 0.0.0.0/0 any 45.32.236.103 in
+-A ufw-user-input -p tcp --dport 9000 -s 45.32.236.103 -j ACCEPT
+-A ufw-user-input -p udp --dport 9000 -s 45.32.236.103 -j ACCEPT
+
+### tuple ### allow any 9081 0.0.0.0/0 any 45.32.236.103 in
+-A ufw-user-input -p tcp --dport 9081 -s 45.32.236.103 -j ACCEPT
+-A ufw-user-input -p udp --dport 9081 -s 45.32.236.103 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 45.32.236.103 in
+-A ufw-user-input -p tcp --dport 80 -s 45.32.236.103 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 45.32.236.103 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 45.32.236.103 in
+-A ufw-user-input -p tcp --dport 443 -s 45.32.236.103 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 45.32.236.103 -j ACCEPT
+
+### tuple ### allow any 9010 0.0.0.0/0 any 45.32.236.103 in
+-A ufw-user-input -p tcp --dport 9010 -s 45.32.236.103 -j ACCEPT
+-A ufw-user-input -p udp --dport 9010 -s 45.32.236.103 -j ACCEPT
+
+### tuple ### allow any 9180 0.0.0.0/0 any 77.83.175.134 in
+-A ufw-user-input -p tcp --dport 9180 -s 77.83.175.134 -j ACCEPT
+-A ufw-user-input -p udp --dport 9180 -s 77.83.175.134 -j ACCEPT
+
+### tuple ### allow any 9080 0.0.0.0/0 any 77.83.175.134 in
+-A ufw-user-input -p tcp --dport 9080 -s 77.83.175.134 -j ACCEPT
+-A ufw-user-input -p udp --dport 9080 -s 77.83.175.134 -j ACCEPT
+
+### tuple ### allow any 9443 0.0.0.0/0 any 77.83.175.134 in
+-A ufw-user-input -p tcp --dport 9443 -s 77.83.175.134 -j ACCEPT
+-A ufw-user-input -p udp --dport 9443 -s 77.83.175.134 -j ACCEPT
+
+### tuple ### allow any 9000 0.0.0.0/0 any 77.83.175.134 in
+-A ufw-user-input -p tcp --dport 9000 -s 77.83.175.134 -j ACCEPT
+-A ufw-user-input -p udp --dport 9000 -s 77.83.175.134 -j ACCEPT
+
+### tuple ### allow any 9081 0.0.0.0/0 any 77.83.175.134 in
+-A ufw-user-input -p tcp --dport 9081 -s 77.83.175.134 -j ACCEPT
+-A ufw-user-input -p udp --dport 9081 -s 77.83.175.134 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 77.83.175.134 in
+-A ufw-user-input -p tcp --dport 80 -s 77.83.175.134 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 77.83.175.134 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 77.83.175.134 in
+-A ufw-user-input -p tcp --dport 443 -s 77.83.175.134 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 77.83.175.134 -j ACCEPT
+
+### tuple ### allow any 9010 0.0.0.0/0 any 77.83.175.134 in
+-A ufw-user-input -p tcp --dport 9010 -s 77.83.175.134 -j ACCEPT
+-A ufw-user-input -p udp --dport 9010 -s 77.83.175.134 -j ACCEPT
+
+### tuple ### allow any 9180 0.0.0.0/0 any 109.120.179.195 in
+-A ufw-user-input -p tcp --dport 9180 -s 109.120.179.195 -j ACCEPT
+-A ufw-user-input -p udp --dport 9180 -s 109.120.179.195 -j ACCEPT
+
+### tuple ### allow any 9080 0.0.0.0/0 any 109.120.179.195 in
+-A ufw-user-input -p tcp --dport 9080 -s 109.120.179.195 -j ACCEPT
+-A ufw-user-input -p udp --dport 9080 -s 109.120.179.195 -j ACCEPT
+
+### tuple ### allow any 9443 0.0.0.0/0 any 109.120.179.195 in
+-A ufw-user-input -p tcp --dport 9443 -s 109.120.179.195 -j ACCEPT
+-A ufw-user-input -p udp --dport 9443 -s 109.120.179.195 -j ACCEPT
+
+### tuple ### allow any 9000 0.0.0.0/0 any 109.120.179.195 in
+-A ufw-user-input -p tcp --dport 9000 -s 109.120.179.195 -j ACCEPT
+-A ufw-user-input -p udp --dport 9000 -s 109.120.179.195 -j ACCEPT
+
+### tuple ### allow any 9081 0.0.0.0/0 any 109.120.179.195 in
+-A ufw-user-input -p tcp --dport 9081 -s 109.120.179.195 -j ACCEPT
+-A ufw-user-input -p udp --dport 9081 -s 109.120.179.195 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 109.120.179.195 in
+-A ufw-user-input -p tcp --dport 80 -s 109.120.179.195 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 109.120.179.195 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 109.120.179.195 in
+-A ufw-user-input -p tcp --dport 443 -s 109.120.179.195 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 109.120.179.195 -j ACCEPT
+
+### tuple ### allow any 9010 0.0.0.0/0 any 109.120.179.195 in
+-A ufw-user-input -p tcp --dport 9010 -s 109.120.179.195 -j ACCEPT
+-A ufw-user-input -p udp --dport 9010 -s 109.120.179.195 -j ACCEPT
+
+### tuple ### allow any 9180 0.0.0.0/0 any 83.149.21.222 in
+-A ufw-user-input -p tcp --dport 9180 -s 83.149.21.222 -j ACCEPT
+-A ufw-user-input -p udp --dport 9180 -s 83.149.21.222 -j ACCEPT
+
+### tuple ### allow any 9080 0.0.0.0/0 any 83.149.21.222 in
+-A ufw-user-input -p tcp --dport 9080 -s 83.149.21.222 -j ACCEPT
+-A ufw-user-input -p udp --dport 9080 -s 83.149.21.222 -j ACCEPT
+
+### tuple ### allow any 9443 0.0.0.0/0 any 83.149.21.222 in
+-A ufw-user-input -p tcp --dport 9443 -s 83.149.21.222 -j ACCEPT
+-A ufw-user-input -p udp --dport 9443 -s 83.149.21.222 -j ACCEPT
+
+### tuple ### allow any 9000 0.0.0.0/0 any 83.149.21.222 in
+-A ufw-user-input -p tcp --dport 9000 -s 83.149.21.222 -j ACCEPT
+-A ufw-user-input -p udp --dport 9000 -s 83.149.21.222 -j ACCEPT
+
+### tuple ### allow any 9010 0.0.0.0/0 any 83.149.21.222 in
+-A ufw-user-input -p tcp --dport 9010 -s 83.149.21.222 -j ACCEPT
+-A ufw-user-input -p udp --dport 9010 -s 83.149.21.222 -j ACCEPT
+
+### tuple ### allow any 9081 0.0.0.0/0 any 83.149.21.222 in
+-A ufw-user-input -p tcp --dport 9081 -s 83.149.21.222 -j ACCEPT
+-A ufw-user-input -p udp --dport 9081 -s 83.149.21.222 -j ACCEPT
+
+### tuple ### allow any 80 0.0.0.0/0 any 83.149.21.222 in
+-A ufw-user-input -p tcp --dport 80 -s 83.149.21.222 -j ACCEPT
+-A ufw-user-input -p udp --dport 80 -s 83.149.21.222 -j ACCEPT
+
+### tuple ### allow any 443 0.0.0.0/0 any 83.149.21.222 in
+-A ufw-user-input -p tcp --dport 443 -s 83.149.21.222 -j ACCEPT
+-A ufw-user-input -p udp --dport 443 -s 83.149.21.222 -j ACCEPT
+
+### END RULES ###
+
+### LOGGING ###
+-A ufw-after-logging-input -j LOG --log-prefix "[UFW BLOCK] " -m limit --limit 3/min --limit-burst 10
+-A ufw-after-logging-forward -j LOG --log-prefix "[UFW BLOCK] " -m limit --limit 3/min --limit-burst 10
+-I ufw-logging-deny -m conntrack --ctstate INVALID -j RETURN -m limit --limit 3/min --limit-burst 10
+-A ufw-logging-deny -j LOG --log-prefix "[UFW BLOCK] " -m limit --limit 3/min --limit-burst 10
+-A ufw-logging-allow -j LOG --log-prefix "[UFW ALLOW] " -m limit --limit 3/min --limit-burst 10
+### END LOGGING ###
+
+### RATE LIMITING ###
+-A ufw-user-limit -m limit --limit 3/minute -j LOG --log-prefix "[UFW LIMIT BLOCK] "
+-A ufw-user-limit -j REJECT
+-A ufw-user-limit-accept -j ACCEPT
+### END RATE LIMITING ###
+COMMIT

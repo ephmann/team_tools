@@ -1,0 +1,193 @@
+{
+  "Job": {
+  "Region": "global",
+  "Namespace": "default",
+  "ID": "APP_NAME_APP_ENV",
+  "ParentID": "",
+  "Name": "APP_NAME_APP_ENV",
+  "Type": "service",
+  "AllAtOnce": false,
+  "Datacenters": ["APP_ENV"],
+  "NodePool": "default",
+  "Constraints": null,
+  "Affinities": null,
+  "Spreads": null,
+  "TaskGroups": [
+    {
+      "Name": "APP_ALIAS-group",
+      "Count": 1,
+      "Update": {
+        "HealthCheck": "checks",
+        "MinHealthyTime": 90000000000,
+        "HealthyDeadline": 900000000000,
+        "ProgressDeadline": 990000000000,
+        "AutoRevert": false,
+        "AutoPromote": false,
+        "Canary": 0
+      },
+      "Migrate": {
+        "MaxParallel": 1,
+        "HealthCheck": "checks",
+        "MinHealthyTime": 90000000000,
+        "HealthyDeadline": 990000000000
+      },
+      "Constraints": [
+        {
+          "LTarget": "${meta.client_name}",
+          "RTarget": "nomad-client-APP_ENV-APP_NODE",
+          "Operand": "="
+        }
+      ],
+      "Scaling": null,
+      "RestartPolicy": {
+        "Attempts": 2,
+        "Interval": 1800000000000,
+        "Delay": 15000000000,
+        "Mode": "fail",
+        "RenderTemplates": false
+      },
+      "Tasks": [
+        {
+          "Name": "APP_ALIAS",
+          "Driver": "docker",
+          "User": "",
+          "Config": {
+            "image": "DOCKER_URL/APP_IMAGE",
+            "force_pull": true,
+            "ports": [
+              "www"
+            ],
+            "auth": [
+              {
+                "username": "REGISTRY_USER",
+                "password": "REGISTRY_PASSWORD"
+              }
+            ]
+          },
+          "Env": null,
+          "Services": [
+            {
+              "Name": "APP_ALIAS",
+              "TaskName": "APP_ALIAS",
+              "PortLabel": "www",
+              "AddressMode": "auto",
+              "Address": "",
+              "EnableTagOverride": false,
+              "Tags": [
+                "legacy",
+                "APP_ALIAS"
+              ],
+              "CanaryTags": null,
+              "Checks": [
+                {
+                  "Name": "alive",
+                  "Type": "http",
+                  "Command": "",
+                  "Args": null,
+                  "Path": "HEALTHCHECK_URL",
+                  "Protocol": "",
+                  "PortLabel": "",
+                  "Expose": false,
+                  "AddressMode": "",
+                  "Interval": 10000000000,
+                  "Timeout": 2000000000,
+                  "InitialStatus": "",
+                  "TLSServerName": "",
+                  "TLSSkipVerify": false,
+                  "Method": "",
+                  "Header": null,
+                  "CheckRestart": null,
+                  "GRPCService": "",
+                  "GRPCUseTLS": false,
+                  "TaskName": "APP_ALIAS",
+                  "SuccessBeforePassing": 0,
+                  "FailuresBeforeCritical": 0,
+                  "Body": "",
+                  "OnUpdate": "require_healthy"
+                }
+              ],
+              "Connect": null,
+              "Meta": null,
+              "CanaryMeta": null,
+              "TaggedAddresses": null,
+              "Namespace": "default",
+              "OnUpdate": "require_healthy",
+              "Provider": "consul",
+              "Cluster": "default",
+              "Identity": null
+            }
+          ],
+          "Vault": null,
+          "Consul": null,
+          "Templates": null,
+          "Constraints": null,
+          "Affinities": null,
+          "Resources": {
+            "CPU": APP_CPU,
+            "Cores": 0,
+            "MemoryMB": APP_MEMORY,
+            "MemoryMaxMB": 0,
+            "DiskMB": APP_DISK,
+            "IOPS": 0,
+            "Networks": null,
+            "Devices": null,
+            "NUMA": null
+          },
+          "RestartPolicy": {
+            "Attempts": 2,
+            "Interval": 1800000000000,
+            "Delay": 15000000000,
+            "Mode": "fail",
+            "RenderTemplates": false
+          }
+        }
+      ],
+      "ReschedulePolicy": {
+        "Attempts": 0,
+        "Interval": 0,
+        "Delay": 30000000000,
+        "DelayFunction": "exponential",
+        "MaxDelay": 3600000000000,
+        "Unlimited": true
+      },
+      "Affinities": null,
+      "Spreads": null,
+      "Networks": [
+        {
+          "Mode": "",
+          "Device": "",
+          "CIDR": "",
+          "IP": "",
+          "Hostname": "",
+          "MBits": 0,
+           "ReservedPorts": [
+            {
+              "Label": "www",
+              "Value": APP_PORT,
+              "To": APP_PORT,
+              "HostNetwork": "default"
+            }
+          ],
+          "DynamicPorts": null
+        }
+      ],
+      "Consul": {
+        "Namespace": "",
+        "Cluster": "default"
+      }
+    }
+  ],
+  "Update": {
+    "Stagger": 30000000000,
+    "MaxParallel": 1,
+    "HealthCheck": "",
+    "MinHealthyTime": 0,
+    "HealthyDeadline": 0,
+    "ProgressDeadline": 0,
+    "AutoRevert": false,
+    "AutoPromote": false,
+    "Canary": 0
+  },
+  "Stable": true
+}
+}

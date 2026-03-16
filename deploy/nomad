@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+
+JOB="/usr/local/lib/tmsk_tools/deploy/job.json"
+
+if [[ ! -f ${JOB} ]]; then JOB=deploy/job.json; fi
+
+export APP_IMAGE="$APP_NAME-${APP_ENV}:${APP_VERSION}"
+export DOCKER_URL="${DOCKER_REGISTRY_URL}"
+if [[ "${APP_CPU}" == '' ]]; then APP_CPU=100; fi
+if [[ "${APP_COUNT}" == '' ]]; then APP_COUNT=1; fi
+
+export APP_CPU="${APP_CPU}"
+export APP_COUNT="${APP_COUNT}"
+
+VARS=(
+'APP_IMAGE'
+'APP_ALIAS'
+'APP_PORT'
+'APP_MEMORY'
+'APP_DISK'
+'APP_NAME'
+'APP_NODE'
+'APP_ENV'
+'APP_CPU'
+'APP_COUNT'
+'GITLAB_GROUP'
+'REGISTRY_URL'
+'REGISTRY_PASSWORD'
+'REGISTRY_USER'
+'HEALTHCHECK_URL'
+'DOCKER_URL'
+)
+
+cat "${JOB}" > job.json
+
+for i in "${VARS[@]}";
+  do
+    export VAR="$i"
+    perl -p -i -e 's/$ENV{"VAR"}/$ENV{$ENV{"VAR"}}/g' job.json;
+done
+
+
+curl -X DELETE -H "X-NOMAD-TOKEN: ${NOMAD_TOKEN}" "https://${NOMAD_HOST}/v1/job/${APP_NAME}_${APP_ENV}?purge=true"
+curl -X PUT -H "X-NOMAD-TOKEN: ${NOMAD_TOKEN}" "https://${NOMAD_HOST}/v1/system/gc"
+curl -X POST -H "X-NOMAD-TOKEN: ${NOMAD_TOKEN}" -d @job.json "https://${NOMAD_HOST}/v1/jobs"
+
+rm -f job.json

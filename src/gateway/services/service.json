@@ -1,0 +1,35 @@
+{
+  "name": "APP_NAME",
+  "upstream": {
+    "nodes": [
+      {
+        "host": "TMSK_CLIENT_ADDR",
+        "port": "APP_PORT",
+        "weight": 1
+      }
+    ],
+    "timeout": {
+      "connect": 6,
+      "send": 6,
+      "read": 6
+    },
+    "type": "roundrobin",
+    "scheme": "http",
+    "pass_host": "pass",
+    "keepalive_pool": {
+      "idle_timeout": 60,
+      "requests": 1000,
+      "size": 320
+    }
+  },
+  "plugins": {
+    "proxy-rewrite": {
+      "disable": false,
+      "host": "TMSK_CLIENT_ADDR:APP_PORT",
+      "regex_uri": [
+        "^/APP_ROUTE/TG_SUBAPP_PREFIX/([0-9])",
+        "/TG_SUBAPP_PREFIX/$1"
+      ]
+    }
+  }
+}

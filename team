@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+
+function colorizeTTY() {
+  case $1 in
+  'Error')
+    echo -e "\e[91m$2\e[0m"
+    ;;
+  'Warning')
+    echo -e "\e[93m$2\e[0m"
+    ;;
+  'Attention')
+    echo -e "\e[95m$2\e[0m"
+    ;;
+  'Info')
+    echo -e "\e[96m$2\e[0m"
+    ;;
+  *)
+    echo -e "\e[97m$2\e[1m"
+    ;;
+esac
+}
+
+ARGS="$*"
+TMSK_EVENT=$1
+TMSK_INSTANCE=$2
+
+
+VAULT_TOKEN="$(echo "${ARGS}" | grep -Po "\-v \K([^ ]+)")"
+VAULT_URL="$(echo "${ARGS}" | grep -Po "\-u \K([^ ]+)")"
+APP_NAME="$(echo "${ARGS}" | grep -Po "\-a \K([^ ]+)")"
+BRANCH="$(echo "${ARGS}" | grep -Po "\-b \K([^ ]+)")"
+
+if [[ "${VAULT_TOKEN}" == '' ]]; then colorizeTTY 'Error' "ERROR! VAULT_TOKEN MUST BE DEFINED. EXIT"; exit 1; fi
+if [[ ${VAULT_URL} == '' ]]; then colorizeTTY 'Error' "ERROR! VAULT_URL MUST BE DEFINED. EXIT"; exit 1; fi
+if [[ "${BRANCH}" == 'main' ]]; then APP_ENV='stable'; else APP_ENV="${BRANCH}"; fi
+
+DOCKER_HOST[[ $TMSK_TOOLS_DIR == '' ]] && TMSK_TOOLS_DIR=/usr/local/lib/tmsk_tools
+if [[ ! -d /usr/local/lib/tmsk_tools ]]; then TMSK_TOOLS_DIR=${PWD}; fi
+
+source "${TMSK_TOOLS_DIR}/src/utils"
+
+export APP_ENV="${APP_ENV}"
+export APP_DIR="${HOME}/${APP_NAME}"
+export VAULT_TOKEN="${VAULT_TOKEN}"
+export BASE_SECRETS_URL="https://${VAULT_URL}/v1/kv/${APP_ENV}"
+export APP_NAME="${APP_NAME}"
+export BUNDLE="https://porkbun.com/api/json/v3/ssl/retrieve/${DOMAIN}"
+export TMSK_INSTANCE="${TMSK_INSTANCE}"
+export TMSK_EVENT="${TMSK_EVENT}"
+export TMSK_TOOLS_DIR="${TMSK_TOOLS_DIR}"
+
+HEALTHCHECK_URL="/robot/health/${APP_ENV}/${APP_NAME}"
+export HEALTHCHECK_URL="${HEALTHCHECK_URL}"
+
+rm -rf "${APP_DIR}"
+
+fetchSecrets 'tmsk_global'
+fetchSecrets "${APP_NAME}"
+
+
+curl -H "X-Vault-Token: ${VAULT_TOKEN}" "${BASE_SECRETS_URL}/legacy/versions"
+curl -g -X GET -H "X-Vault-Token: ${VAULT_TOKEN}" "${BASE_SECRETS_URL}/legacy/versions"
+colorizeTTY 'Info' "FETCHING $(echo "${APP_ENV}" | awk '{print toupper($0)}') SOURCES VERSIONS [${VAULT_URL}]"
+VERSIONS=$(curl -g -X GET -H "X-Vault-Token: ${VAULT_TOKEN}" "${BASE_SECRETS_URL}/legacy/versions" | jq '.data.services')
+
+fetchVersion "${GITLAB_CORE}" 'CORE_VERSION' "${VERSIONS}"
+fetchVersion "${GITLAB_ADMIN}" 'ADMIN_VERSION' "${VERSIONS}"
+fetchVersion "${APP_NAME}" 'APP_VERSION' "${VERSIONS}"
+fetchVersion "${APP_NAME}" 'DOCKER_TAG' "${VERSIONS}"
+
+
+if [[ ${TMSK_EVENT} != 'certificate' ]] && [[ ${TMSK_EVENT} != 'deploy' ]]
+  then
+  colorizeTTY 'Info' 'CLONING REPOSITORIES'
+  if [[ ${TMSK_EVENT} == 'create' ]] && [[ "${TMSK_INSTANCE}" == 'app' ]]
+    then
+      git clone -b "${BRANCH}" "https://${GITLAB_USER}:${GITLAB_TOKEN}@gitlab.com/${GITLAB_GROUP}/tmsk_template.git" "${APP_DIR}"
+    else
+      echo "https://${GITLAB_USER}:${GITLAB_TOKEN}@gitlab.com/${GITLAB_GROUP}/${APP_NAME}.git"
+      git clone -b "${BRANCH}" "https://${GITLAB_USER}:${GITLAB_TOKEN}@gitlab.com/${GITLAB_GROUP}/${APP_NAME}.git" "${APP_DIR}"
+  fi
+fi
+echo $DOCKER_REGISTRY_URL
+if [[ ${TMSK_EVENT} == 'build' && ${TMSK_INSTANCE} != 'debian' ]]
+  then
+    wget -O "${APP_DIR}/sessions.tar.gz" "https://${DOCKER_REGISTRY_URL}/sessions/"
+    if [[ -f "${APP_DIR}/sessions.tar.gz" ]]; then tar -xvf "${APP_DIR}/sessions.tar.gz" -C "${APP_DIR}"; fi
+
+    # if [[ ! -f "${APP_DIR}/app.cfg" ]]; then colorizeTTY 'Error' 'CONFIG NOT FOUND. EXIT' && exit 1; fi
+fi
+
+if [[ ! -f "${APP_DIR}/app.cfg" ]]; then touch "${APP_DIR}/app.cfg"; fi
+
+if [[ "${APP_NAME}" == 'TMSK_background' ]] && [[ "${APP_ENV}" == 'stable' ]]
+  then
+    curl "https://${REGISTRY_URL}/endpoints/stable/content/profitnotify_client.session" \
+      --output "${APP_DIR}/profitnotify_client.session" --user "${REGISTRY_USER}":"${REGISTRY_PASSWORD}"
+fi
+
+colorizeTTY "Info" \
+    "$(echo "${TMSK_EVENT}ING" | awk '{print toupper($0)}') $(echo "${TMSK_INSTANCE}" | awk '{print toupper($0)}') VERSION [${APP_VERSION}] ENVIRONMENT $(echo "${APP_ENV}" | awk '{print toupper($0)}')"
+bash "${TMSK_TOOLS_DIR}/${TMSK_EVENT}/${TMSK_INSTANCE}"
+
+if [[ ${TMSK_EVENT} != 'create' ]]; then rm -rf "${APP_DIR}"; fi

@@ -1,0 +1,35 @@
+version: '3.5'
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: inedo-sql
+    restart: unless-stopped
+    ports:
+      - "1431:1431"
+    networks:
+      inedo:
+        aliases:
+          - inedo-sql
+    environment:
+      ACCEPT_EULA: Y
+      MSSQL_SA_PASSWORD: BJkE-jBD4Kjc0JS79Lm4
+      MSSQL_PID: Express
+  pg:
+    image: proget.inedo.com/productimages/inedo/proget:latest
+    container_name: proget
+    restart: unless-stopped
+    environment:
+      SQL_CONNECTION_STRING: Data Source=inedo-sql; Initial Catalog=ProGet; User ID=sa; Password=BJkE-jBD4Kjc0JS79Lm4
+    ports:
+      - "8080:80"
+    networks:
+      inedo:
+        aliases:
+          - proget
+    volumes:
+      - ./proget-packages:/var/proget/packages
+    depends_on:
+      - db
+networks:
+  inedo:
+    name: inedo

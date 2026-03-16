@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+TMSK="${HOME}/tmsk"
+DOKERFILE="${TMSK}/gateway/Dockerfile"
+
+cp -r "${APP_DIR}/src/gateway/apisix/" "${TMSK}/gateway/"
+# shellcheck disable=SC2094
+# shellcheck disable=SC2016
+<"${DOKERFILE}" grep -Po 'ENV \K([A-Z_]+)(?=)' | xargs -I %% perl -p -i -e \
+  's/ENV %%=\$%%/ENV %%=$ENV{%%}/g'  "${DOKERFILE}"
+
+docker build -t "registry.gitlab.com/${GITLAB_GROUP}/tmsk_apisix:${APISIX_VERSION}" "${TMSK}/gateway" --no-cache

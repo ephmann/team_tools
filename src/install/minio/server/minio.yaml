@@ -1,0 +1,4 @@
+MINIO_ROOT_USER=tmsk_admin
+MINIO_ROOT_PASSWORD=21bd71fd-d41f-4810-bb24-5a98de5fcbed
+MINIO_VOLUMES="/etc/tmsk/minio/data"
+MINIO_OPTS="--console-address 78.141.216.126:9001"

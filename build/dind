@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+mv "${APP_DIR}/src/dind" "${APP_DIR}"
+    # shellcheck disable=SC2016
+    # shellcheck disable=SC2094
+<"${APP_DIR}/dind/Dockerfile" grep -Po 'ENV \K([A-Z_]+)(?=)' | \
+    xargs -I %% perl -p -i -e 's/ENV %%=\$%%/ENV %%=$ENV{%%}/g' "${APP_DIR}/dind/Dockerfile"
+
+docker logout && docker login "registry.gitlab.com" --password-stdin -u "${GITLAB_USER}" -p "${GITLAB_TOKEN}"
+docker build -t "registry.gitlab.com/${GITLAB_GROUP}/${APP_NAME}:${APP_VERSION}" "${APP_DIR}/dind" --no-cache
+docker push "registry.gitlab.com/${GITLAB_GROUP}/${APP_NAME}:${APP_VERSION}"
